@@ -18,6 +18,12 @@
   <a href="../v7/"><img src="https://img.shields.io/badge/v7-GANs-6b7280?style=for-the-badge" alt="Volume 7 · Autoencoders e GANs"></a>
   <a href="../v8/"><img src="https://img.shields.io/badge/v8-Transformers-6b7280?style=for-the-badge" alt="Volume 8 · Atenção e Transformers"></a>
 </p>
+<p align="center">
+  <a href="../v9/"><img src="https://img.shields.io/badge/v9-Generativos-6b7280?style=for-the-badge" alt="Volume 9 · Modelos Generativos Modernos"></a>
+  <a href="../v10/"><img src="https://img.shields.io/badge/v10-LLMs-6b7280?style=for-the-badge" alt="Volume 10 · LLMs, do Modelo ao Agente"></a>
+  <a href="../v11/"><img src="https://img.shields.io/badge/v11-Producao-6b7280?style=for-the-badge" alt="Volume 11 · IA em Produção"></a>
+  <a href="../v12/"><img src="https://img.shields.io/badge/v12-Agentes-6b7280?style=for-the-badge" alt="Volume 12 · Agentes Conectados"></a>
+</p>
 
 <p align="center">
   <a href="https://www.pensarbem.com.br/ai-one-v1"><img src="../../docs/covers/ai-one-v1.png" alt="Capa Volume 1 · Matemática para IA" width="220"></a>

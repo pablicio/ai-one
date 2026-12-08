@@ -1,0 +1,23 @@
+# O servidor do MLflow (cap. 19), ao lado da pilha do livro.
+#   docker compose -f tools/compose.mlflow.yaml up -d
+# Execuções num SQLite e artefatos numa pasta, os dois no volume.
+services:
+  mlflow:
+    image: ghcr.io/mlflow/mlflow@sha256:257204c77980b0f3450a26eb6089e487603fcdd4509529eadaf88f90669f5c13
+    command: >-
+      mlflow server --host 0.0.0.0 --port 5000 --workers 1
+      --backend-store-uri sqlite:////dados/mlflow.db
+      --artifacts-destination /dados/artefatos
+      --allowed-hosts "*"
+    volumes:
+      - mlflow:/dados
+    ports: ["5000:5000"]
+
+volumes:
+  mlflow:
+    name: ai-one-v11-mlflow
+
+networks:
+  default:
+    name: ai-one-v11_default
+    external: true

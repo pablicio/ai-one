@@ -1,0 +1,69 @@
+# AI One, volume 11 — o Langfuse, só no capítulo 12, sozinho
+# (o servidor de modelo e o Phoenix parados: a máquina do livro tem
+# uns 7,7 GB para o Docker). Usa o PostgreSQL da pilha, num banco
+# próprio (CREATE DATABASE langfuse), e entra na rede dela:
+#   docker compose -f compose.langfuse.yaml up -d
+# Senhas e chaves só para o ambiente do livro.
+name: ai-one-v11-langfuse
+
+x-comum: &comum
+  DATABASE_URL: postgresql://assistente:assistente@db:5432/langfuse
+  SALT: sal-do-livro
+  ENCRYPTION_KEY: "0000000000000000000000000000000000000000000000000000000000000000"
+  TELEMETRY_ENABLED: "false"
+  CLICKHOUSE_MIGRATION_URL: clickhouse://clickhouse:9000
+  CLICKHOUSE_URL: http://clickhouse:8123
+  CLICKHOUSE_USER: clickhouse
+  CLICKHOUSE_PASSWORD: clickhouse
+  CLICKHOUSE_CLUSTER_ENABLED: "false"
+  REDIS_HOST: redis
+  REDIS_PORT: "6379"
+  REDIS_AUTH: redis-do-livro
+  # o armazenamento de objetos: SeaweedFS no lugar do MinIO
+  LANGFUSE_S3_EVENT_UPLOAD_BUCKET: langfuse
+  LANGFUSE_S3_EVENT_UPLOAD_REGION: auto
+  LANGFUSE_S3_EVENT_UPLOAD_ACCESS_KEY_ID: livro
+  LANGFUSE_S3_EVENT_UPLOAD_SECRET_ACCESS_KEY: livro-segredo
+  LANGFUSE_S3_EVENT_UPLOAD_ENDPOINT: http://s3:8333
+  LANGFUSE_S3_EVENT_UPLOAD_FORCE_PATH_STYLE: "true"
+  LANGFUSE_S3_EVENT_UPLOAD_PREFIX: events/
+
+services:
+  web:
+    image: langfuse/langfuse@sha256:49411a0367e6aa8701df74ca97d67ad648e9b5fcc5b5f130cfdff90f5b80edcc
+    environment:
+      <<: *comum
+      NEXTAUTH_URL: http://localhost:3000
+      NEXTAUTH_SECRET: segredo-do-livro
+      LANGFUSE_INIT_ORG_ID: garca
+      LANGFUSE_INIT_ORG_NAME: Garça Real
+      LANGFUSE_INIT_PROJECT_ID: assistente
+      LANGFUSE_INIT_PROJECT_NAME: assistente
+      LANGFUSE_INIT_PROJECT_PUBLIC_KEY: pk-lf-livro
+      LANGFUSE_INIT_PROJECT_SECRET_KEY: sk-lf-livro
+      LANGFUSE_INIT_USER_EMAIL: davi@garca.test
+      LANGFUSE_INIT_USER_NAME: Davi
+      LANGFUSE_INIT_USER_PASSWORD: senha-do-livro
+    ports: ["3000:3000"]
+    depends_on: [clickhouse, redis, s3]
+  worker:
+    image: langfuse/langfuse-worker@sha256:e61df79e7ee7b421099e876f6e9418ea8eee7e27b234acfb995ccf0fd4fcd3d0
+    environment: *comum
+    depends_on: [clickhouse, redis, s3]
+  clickhouse:
+    image: clickhouse/clickhouse-server@sha256:0152dd511befe6a2c2ef53e930726179669b08116da78500b37c51c96ff5ee77
+    environment:
+      CLICKHOUSE_DB: default
+      CLICKHOUSE_USER: clickhouse
+      CLICKHOUSE_PASSWORD: clickhouse
+  redis:
+    image: redis@sha256:b6b6e3dc0c0952737748e55d5d885272840c7e42ba41ab1d5489f693419882f5
+    command: ["redis-server", "--requirepass", "redis-do-livro"]
+  s3:
+    image: chrislusf/seaweedfs@sha256:c2658820e763294a9e9de7b36c81e59b879e3459148351aee4e31a126ca64860
+    command: ["server", "-s3", "-dir=/data"]
+
+networks:
+  default:
+    name: ai-one-v11_default
+    external: true

@@ -1,0 +1,55 @@
+name: ai-one-v11-langfuse
+
+x-comum: &comum
+  DATABASE_URL: postgresql://assistente:assistente@db/langfuse
+  SALT: sal-do-livro
+  ENCRYPTION_KEY: ${CHAVE_LANGFUSE}
+  TELEMETRY_ENABLED: "false"
+  CLICKHOUSE_MIGRATION_URL: clickhouse://clickhouse:9000
+  CLICKHOUSE_URL: http://clickhouse:8123
+  CLICKHOUSE_USER: clickhouse
+  CLICKHOUSE_PASSWORD: clickhouse
+  CLICKHOUSE_CLUSTER_ENABLED: "false"
+  REDIS_HOST: redis
+  REDIS_AUTH: redis-do-livro
+  LANGFUSE_S3_EVENT_UPLOAD_BUCKET: langfuse
+  LANGFUSE_S3_EVENT_UPLOAD_REGION: auto
+  LANGFUSE_S3_EVENT_UPLOAD_ACCESS_KEY_ID: livro
+  LANGFUSE_S3_EVENT_UPLOAD_SECRET_ACCESS_KEY: livro-segredo
+  LANGFUSE_S3_EVENT_UPLOAD_ENDPOINT: http://s3:8333
+  LANGFUSE_S3_EVENT_UPLOAD_FORCE_PATH_STYLE: "true"
+
+services:
+  web:
+    image: langfuse/langfuse:3.227.0
+    environment:
+      <<: *comum
+      NEXTAUTH_URL: http://localhost:3000
+      NEXTAUTH_SECRET: segredo-do-livro
+      LANGFUSE_INIT_ORG_ID: garca
+      LANGFUSE_INIT_PROJECT_ID: assistente
+      LANGFUSE_INIT_PROJECT_PUBLIC_KEY: pk-lf-livro
+      LANGFUSE_INIT_PROJECT_SECRET_KEY: sk-lf-livro
+      LANGFUSE_INIT_USER_EMAIL: davi@garca.test
+      LANGFUSE_INIT_USER_PASSWORD: senha-do-livro
+    ports: ["3000:3000"]
+  worker:
+    image: langfuse/langfuse-worker:3.227.0
+    environment: *comum
+  clickhouse:
+    image: clickhouse/clickhouse-server:25.8
+    environment:
+      CLICKHOUSE_USER: clickhouse
+      CLICKHOUSE_PASSWORD: clickhouse
+  redis:
+    image: redis:7.4
+    command: ["redis-server",
+              "--requirepass", "redis-do-livro"]
+  s3:
+    image: chrislusf/seaweedfs:4.50
+    command: ["server", "-s3", "-dir=/data"]
+
+networks:
+  default:
+    name: ai-one-v11_default
+    external: true

@@ -7,7 +7,7 @@
 </p>
 
 
-Código dos volumes 1 a 8. Cada pasta `v1` … `v8` tem o laboratório daquele livro.
+Código dos volumes 1 a 12. Cada pasta `v1` … `v12` tem o laboratório daquele livro.
 
 ## Volumes
 
@@ -23,6 +23,12 @@ Código dos volumes 1 a 8. Cada pasta `v1` … `v8` tem o laboratório daquele l
   <a href="v7/"><img src="https://img.shields.io/badge/v7-GANs-009739?style=for-the-badge" alt="Volume 7 · Autoencoders e GANs"></a>
   <a href="v8/"><img src="https://img.shields.io/badge/v8-Transformers-009739?style=for-the-badge" alt="Volume 8 · Atenção e Transformers"></a>
 </p>
+<p align="center">
+  <a href="v9/"><img src="https://img.shields.io/badge/v9-Generativos-009739?style=for-the-badge" alt="Volume 9 · Modelos Generativos Modernos"></a>
+  <a href="v10/"><img src="https://img.shields.io/badge/v10-LLMs-009739?style=for-the-badge" alt="Volume 10 · LLMs, do Modelo ao Agente"></a>
+  <a href="v11/"><img src="https://img.shields.io/badge/v11-Producao-009739?style=for-the-badge" alt="Volume 11 · IA em Produção"></a>
+  <a href="v12/"><img src="https://img.shields.io/badge/v12-Agentes-009739?style=for-the-badge" alt="Volume 12 · Agentes Conectados"></a>
+</p>
 
 | Volume | O sistema | Código | Livro |
 |---|---|---|---|
@@ -34,7 +40,10 @@ Código dos volumes 1 a 8. Cada pasta `v1` … `v8` tem o laboratório daquele l
 | **6 · Sequências e Memória** | Vale do Itajaí. RNN, LSTM, o SMS da Defesa Civil. | [abrir](v6/) | [prévia](https://www.pensarbem.com.br/ai-one-v6) · [Amazon](https://www.amazon.com.br/dp/B0HJT93G9N) |
 | **7 · Autoencoders e GANs** | Malha de 1961 em Nova Friburgo. Autoencoder, VAE, GAN. | [abrir](v7/) | [prévia](https://www.pensarbem.com.br/ai-one-v7) · [Amazon](https://www.amazon.com.br/dp/B0HJT4NNLD) |
 | **8 · Atenção e Transformers** | Diários oficiais em Brasília. Atenção, GPT pequeno, BERT. | [abrir](v8/) | [prévia](https://www.pensarbem.com.br/ai-one-v8) · [Amazon](https://www.amazon.com.br/dp/B0HRT8KFTL) |
-| **9–12** | Generativos, LLMs, produção, agentes | em breve | [catálogo](https://www.pensarbem.com.br/tecnologia) |
+| **9 · Modelos Generativos Modernos** | Estúdio em Porto Alegre. Difusão, VQ-VAE, o sprite que a artista aprova. | [abrir](v9/) | [prévia](https://www.pensarbem.com.br/ai-one-v9) |
+| **10 · LLMs, do Modelo ao Agente** | O assistente do clube. Prompt, RAG, pgvector, o modelo que não inventa regra. | [abrir](v10/) | [prévia](https://www.pensarbem.com.br/ai-one-v10) |
+| **11 · IA em Produção** | Medir, operar, proteger e pagar a conta. MLflow, Langfuse, o serviço no ar. | [abrir](v11/) | [prévia](https://www.pensarbem.com.br/ai-one-v11) |
+| **12 · Agentes Conectados** | MCP, skills, A2A. O assistente que fala com outros sistemas e outros agentes. | [abrir](v12/) | [prévia](https://www.pensarbem.com.br/ai-one-v12) |
 
 
 Documentação da série: [README](../README.md).

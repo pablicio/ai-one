@@ -1,0 +1,9 @@
+  roteador:
+    image: "ghcr.io/ggml-org/llama.cpp@sha256:\
+      e67d88af487390098c76d7982b1761484\
+      339fa147b7e41d3c64ae1318759f78b"
+    command: ["-m", "/cache/modelos/roteador-0.6B-Q8_0.gguf",
+              "--host", "0.0.0.0", "--port", "8081",
+              "-c", "4096", "-t", "4", "-np", "4"]
+    volumes:
+      - ai-one-cache:/cache

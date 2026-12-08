@@ -1,0 +1,40 @@
+name: ai-one-v11
+
+services:
+  db:
+    image: pgvector/pgvector:0.8.7-pg18-trixie
+    environment:
+      POSTGRES_USER: assistente
+      POSTGRES_PASSWORD: assistente   # só no livro
+      POSTGRES_DB: clube
+    volumes:
+      - dados-db:/var/lib/postgresql
+    ports:
+      - "5433:5432"
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "assistente",
+             "-d", "clube"]
+      interval: 5s
+
+  llm:
+    image: "ghcr.io/ggml-org/llama.cpp@sha256:\
+      e67d88af487390098c76d7982b1761484\
+      339fa147b7e41d3c64ae1318759f78b"
+    command: ["-m", "/cache/modelos/Qwen3.5-4B-Q4_K_M.gguf",
+              "--host", "0.0.0.0", "--port", "8080",
+              "-c", "8192", "-t", "8", "--jinja",
+              "--cache-ram", "512"]
+    volumes:
+      - ai-one-cache:/cache
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD", "curl", "-sf",
+             "http://localhost:8080/health"]
+      interval: 5s
+      start_period: 60s
+
+volumes:
+  dados-db:
+  ai-one-cache:
+    external: true

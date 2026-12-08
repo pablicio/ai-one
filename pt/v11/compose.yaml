@@ -1,0 +1,80 @@
+# AI One, volume 11 — a pilha do assistente em produção, toda em CPU.
+#   docker build -t ai-one:v11 books/ai-one-v11/tools
+#   docker compose -f books/ai-one-v11/tools/compose.yaml up -d
+# A mesma do volume 10 (db, llm, app) com o que a temporada pede. Os
+# serviços de observação ficam em perfis e só sobem quando o capítulo
+# manda (a máquina do livro tem uns 7,7 GB para o Docker):
+#   docker compose -f ... --profile rastros up -d     (capítulo 10)
+name: ai-one-v11
+
+services:
+  db:
+    image: pgvector/pgvector:0.8.7-pg18-trixie
+    environment:
+      POSTGRES_USER: assistente
+      POSTGRES_PASSWORD: assistente        # só para o ambiente do livro
+      POSTGRES_DB: clube
+    volumes:
+      - dados-db:/var/lib/postgresql
+    ports:
+      - "5433:5432"   # 5432 costuma estar ocupada por outro Postgres
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "assistente", "-d", "clube"]
+      interval: 5s
+
+  llm:
+    image: "ghcr.io/ggml-org/llama.cpp@sha256:\
+      e67d88af487390098c76d7982b1761484\
+      339fa147b7e41d3c64ae1318759f78b"
+    command: ["-m", "/cache/modelos/Qwen3.5-4B-Q4_K_M.gguf",
+              "--host", "0.0.0.0", "--port", "8080",
+              "-c", "8192", "-t", "8", "-np", "4", "--jinja",
+              "--cache-ram", "512"]
+    volumes:
+      - ai-one-cache:/cache
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:8080/health"]
+      interval: 5s
+      start_period: 60s
+
+  # o roteador ajustado (cap. 20), ao lado do modelo grande;
+  # perfil próprio: só sobe depois de convertido e registrado
+  roteador:
+    image: "ghcr.io/ggml-org/llama.cpp@sha256:\
+      e67d88af487390098c76d7982b1761484\
+      339fa147b7e41d3c64ae1318759f78b"
+    command: ["-m", "/cache/modelos/roteador-0.6B-Q8_0.gguf",
+              "--host", "0.0.0.0", "--port", "8081",
+              "-c", "4096", "-t", "4", "-np", "4"]
+    volumes:
+      - ai-one-cache:/cache
+    ports:
+      - "8081:8081"
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:8081/health"]
+      interval: 5s
+      start_period: 30s
+    profiles: ["roteador"]
+
+  app:
+    image: ai-one:v11
+    working_dir: /projeto
+    command: ["uvicorn", "assistente.api:app", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      DATABASE_URL: postgresql://assistente:assistente@db:5432/clube
+      LLM_URL: http://llm:8080/v1
+      HF_HOME: /cache/hf
+    volumes:
+      - ../projeto:/projeto
+      - ai-one-cache:/cache
+    ports:
+      - "8000:8000"
+    depends_on: [db, llm]
+    profiles: ["app"]
+
+volumes:
+  dados-db:
+  ai-one-cache:
+    external: true

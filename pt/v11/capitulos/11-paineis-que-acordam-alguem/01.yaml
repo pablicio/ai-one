@@ -1,0 +1,12 @@
+groups:
+  - name: assistente
+    rules:
+      - alert: OrcamentoQueimandoRapido
+        expr: |
+          (increase(sem_rascunho_total[1h])
+             / increase(mensagens_total[1h])) / 0.01 > 14.4
+          and
+          (increase(sem_rascunho_total[5m])
+             / increase(mensagens_total[5m])) / 0.01 > 14.4
+        labels:
+          gravidade: acordar

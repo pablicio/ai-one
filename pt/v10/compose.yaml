@@ -1,0 +1,55 @@
+# AI One, volume 10 — a pilha do assistente do clube, toda em CPU.
+#   docker build -t ai-one:v10 books/ai-one-v10/tools
+#   docker compose -f books/ai-one-v10/tools/compose.yaml up -d
+# Imagens fixadas em 01/11/2026 (o digest do servidor de modelo está no
+# ROTEIRO e no FONTES.md).
+name: ai-one-v10
+
+services:
+  db:
+    image: pgvector/pgvector:0.8.7-pg18-trixie
+    environment:
+      POSTGRES_USER: assistente
+      POSTGRES_PASSWORD: assistente        # só para o ambiente do livro
+      POSTGRES_DB: clube
+    volumes:
+      - dados-db:/var/lib/postgresql
+    ports:
+      - "5433:5432"   # 5432 costuma estar ocupada por outro Postgres
+
+  llm:
+    image: ghcr.io/ggml-org/llama.cpp:server
+    # O modelo GGUF fica no volume de cache (baixado uma vez). --jinja liga
+    # o modelo de conversa do próprio modelo, com chamada de ferramenta.
+    command: ["-m", "/cache/modelos/Qwen3.5-4B-Q4_K_M.gguf",
+              "--host", "0.0.0.0", "--port", "8080",
+              "-c", "8192", "-t", "8", "--jinja",
+              # o cache de pedidos na RAM vem com 8 GB por padrão:
+              # a máquina do livro. 512 MB bastam.
+              "--cache-ram", "512"]
+    volumes:
+      - ai-one-cache:/cache
+    ports:
+      - "8080:8080"
+
+  app:
+    image: ai-one:v10
+    working_dir: /projeto
+    command: ["uvicorn", "assistente.api:app", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      DATABASE_URL: postgresql://assistente:assistente@db:5432/clube
+      LLM_URL: http://llm:8080/v1
+      HF_HOME: /cache/hf
+      # ANTHROPIC_API_KEY: só nos capítulos que comparam com uma API
+      # comercial, e só se o leitor tiver uma
+    volumes:
+      - ../projeto:/projeto
+      - ai-one-cache:/cache
+    ports:
+      - "8000:8000"
+    depends_on: [db, llm]
+
+volumes:
+  dados-db:
+  ai-one-cache:
+    external: true

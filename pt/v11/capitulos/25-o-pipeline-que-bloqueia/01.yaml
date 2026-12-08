@@ -1,0 +1,8 @@
+      - name: registra no MLflow
+        run: |
+          docker compose run --rm app python -c "
+          import mlflow
+          mlflow.set_experiment('gabarito')
+          with mlflow.start_run(run_name='noturno'):
+              mlflow.log_artifact('relatorio.txt')
+          "

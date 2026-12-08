@@ -1,0 +1,36 @@
+# Herdadas do volume 10 (fixadas em 1/11/2026):
+numpy==2.5.4
+pandas==3.1.0
+pyarrow==26.0.0
+matplotlib==3.11.2
+scikit-learn==1.9.1
+tokenizers==0.23.3
+transformers==5.22.1
+sentence-transformers==6.2.0
+peft==0.21.2
+accelerate==1.15.0
+huggingface-hub==2.4.0
+pypdf==6.21.4
+fpdf2==2.9.0
+rank-bm25==0.2.2
+psycopg[binary]==3.3.6
+pgvector==0.5.1
+fastapi==0.162.0
+uvicorn==0.54.0
+httpx==0.28.1
+pydantic==2.14.2
+openai==3.42.0
+anthropic==2.3.0
+opentelemetry-sdk==1.45.2
+prometheus-client==0.26.0
+locust==2.47.0
+pytest==9.2.0
+# Novas no volume 11 (04/11/2026):
+opentelemetry-exporter-otlp==1.45.2
+mlflow-skinny==3.18.0
+arize-phoenix-otel==0.17.2
+langfuse==5.1.0
+scipy==1.18.1
+# Não instaladas: os SDKs das nuvens (boto3, google-genai,
+# google-cloud-aiplatform, kfp, azure-ai-inference) só aparecem nos
+# capítulos 28 a 31, que são só código; os testes usam clientes falsos.
