@@ -1,0 +1,20 @@
+"""Convolution written by hand, in NumPy."""
+import numpy as np
+
+
+def correlate(x, k):
+    """Slide kernel k over image x, without leaving it."""
+    a, b = k.shape
+    height = x.shape[0] - a + 1
+    width = x.shape[1] - b + 1
+    y = np.zeros((height, width))
+    for i in range(height):
+        for j in range(width):
+            window = x[i:i + a, j:j + b]
+            y[i, j] = (window * k).sum()     # dot product
+    return y
+
+
+def convolve(x, k):
+    """The convolution of mathematics: the flipped kernel."""
+    return correlate(x, k[::-1, ::-1])

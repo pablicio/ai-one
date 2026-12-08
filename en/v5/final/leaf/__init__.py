@@ -1,0 +1,1 @@
+"""Folha Clara's diagnosis."""

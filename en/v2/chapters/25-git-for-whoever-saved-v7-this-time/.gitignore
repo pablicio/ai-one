@@ -1,0 +1,7 @@
+# the data stays out; its manifest, in
+data/*
+!data/raw_manifest.json
+
+# what Python and the programs generate
+__pycache__/
+*.png

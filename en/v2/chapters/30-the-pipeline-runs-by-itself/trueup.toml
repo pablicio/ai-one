@@ -1,0 +1,5 @@
+# Sunshare Co-op true-up configuration
+raw = "data/raw"
+manifest = "data/raw_manifest.json"
+output = "results"
+rate = 0.9412       # $ per kWh compensated, GED's table

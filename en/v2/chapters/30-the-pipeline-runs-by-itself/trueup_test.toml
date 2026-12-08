@@ -1,0 +1,5 @@
+# a tampered manifest, to see the pipeline stop
+raw = "data/raw"
+manifest = "data/test_manifest.json"
+output = "results_test"
+rate = 0.9412
