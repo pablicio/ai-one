@@ -18,20 +18,37 @@
 </p>
 
 
-Doze volumes, uma escada. Cada um é um livro inteiro, com empresa, prazo e um slide 27 da Synapsys para o leitor aprender a ler. Este repositório tem o código conferido dos volumes 1 a 8. Os volumes 9 a 12 (generativos, LLMs, produção, agentes) entram quando a conferência fecha.
+Doze volumes, uma escada. Cada volume traz uma empresa, um prazo e um slide 27 da Synapsys. Aqui está o código conferido dos volumes 1 a 8. Os 9 a 12 (generativos, LLMs, produção, agentes) entram quando a conferência fecha.
+
+## Volumes
 
 <p align="center">
-  [![Prévia e compra](https://img.shields.io/badge/Pensar_Bem-prévia_e_compra-009739?style=for-the-badge)](https://www.pensarbem.com.br/ai-one-v1)
-  [![Amazon](https://img.shields.io/badge/Amazon-comprar-FF9900?style=for-the-badge)](https://www.amazon.com.br/dp/B0HHX87HW4)
+  <a href="pt/v1/"><img src="https://img.shields.io/badge/v1-Matematica-009739?style=for-the-badge" alt="Volume 1 · Matemática para IA"></a>
+  <a href="pt/v2/"><img src="https://img.shields.io/badge/v2-Dados-009739?style=for-the-badge" alt="Volume 2 · Programação e Dados"></a>
+  <a href="pt/v3/"><img src="https://img.shields.io/badge/v3-ML-009739?style=for-the-badge" alt="Volume 3 · Machine Learning"></a>
+  <a href="pt/v4/"><img src="https://img.shields.io/badge/v4-Redes-009739?style=for-the-badge" alt="Volume 4 · Redes Neurais"></a>
 </p>
 <p align="center">
-  [![Prévia e compra](https://img.shields.io/badge/Pensar_Bem-prévia_e_compra-009739?style=for-the-badge)](https://www.pensarbem.com.br/ai-one-v2)
-  [![Amazon](https://img.shields.io/badge/Amazon-comprar-FF9900?style=for-the-badge)](https://www.amazon.com.br/dp/B0H85JRK3T)
+  <a href="pt/v5/"><img src="https://img.shields.io/badge/v5-Visao-009739?style=for-the-badge" alt="Volume 5 · Visão Computacional"></a>
+  <a href="pt/v6/"><img src="https://img.shields.io/badge/v6-Sequencias-009739?style=for-the-badge" alt="Volume 6 · Sequências e Memória"></a>
+  <a href="pt/v7/"><img src="https://img.shields.io/badge/v7-GANs-009739?style=for-the-badge" alt="Volume 7 · Autoencoders e GANs"></a>
+  <a href="pt/v8/"><img src="https://img.shields.io/badge/v8-Transformers-009739?style=for-the-badge" alt="Volume 8 · Atenção e Transformers"></a>
 </p>
-<p align="center">
-  [![Prévia e compra](https://img.shields.io/badge/Pensar_Bem-prévia_e_compra-009739?style=for-the-badge)](https://www.pensarbem.com.br/ai-one-v8)
-  [![Amazon](https://img.shields.io/badge/Amazon-comprar-FF9900?style=for-the-badge)](https://www.amazon.com.br/dp/B0HRT8KFTL)
-</p>
+
+| Volume | O sistema | Código | Livro |
+|---|---|---|---|
+| **1 · Matemática para IA** | Loja de discos no Recife. Função, vetor, matriz, gradiente. | [abrir](pt/v1/) | [prévia](https://www.pensarbem.com.br/ai-one-v1) · [Amazon](https://www.amazon.com.br/dp/B0HHX87HW4) |
+| **2 · Programação e Dados** | Cooperativa solar em Pirenópolis. Python, pandas, o pipeline do rateio. | [abrir](pt/v2/) | [prévia](https://www.pensarbem.com.br/ai-one-v2) · [Amazon](https://www.amazon.com.br/dp/B0H85JRK3T) |
+| **3 · Machine Learning** | Fintech de microcrédito em Salvador. Recusar e explicar em reais. | [abrir](pt/v3/) | [prévia](https://www.pensarbem.com.br/ai-one-v3) · [Amazon](https://www.amazon.com.br/dp/B0HG5QHF5T) |
+| **4 · Redes Neurais** | Vestibular em Guarapuava. Perceptron, MLP, PyTorch, auditoria do OCR. | [abrir](pt/v4/) | [prévia](https://www.pensarbem.com.br/ai-one-v4) · [Amazon](https://www.amazon.com.br/dp/B0HBLRTW8H) |
+| **5 · Visão Computacional** | Folha de café em Venda Nova do Imigrante. CNN, Grad-CAM. | [abrir](pt/v5/) | [prévia](https://www.pensarbem.com.br/ai-one-v5) · [Amazon](https://www.amazon.com.br/dp/B0HJY2BFYZ) |
+| **6 · Sequências e Memória** | Vale do Itajaí. RNN, LSTM, o SMS da Defesa Civil. | [abrir](pt/v6/) | [prévia](https://www.pensarbem.com.br/ai-one-v6) · [Amazon](https://www.amazon.com.br/dp/B0HJT93G9N) |
+| **7 · Autoencoders e GANs** | Malha de 1961 em Nova Friburgo. Autoencoder, VAE, GAN. | [abrir](pt/v7/) | [prévia](https://www.pensarbem.com.br/ai-one-v7) · [Amazon](https://www.amazon.com.br/dp/B0HJT4NNLD) |
+| **8 · Atenção e Transformers** | Diários oficiais em Brasília. Atenção, GPT pequeno, BERT. | [abrir](pt/v8/) | [prévia](https://www.pensarbem.com.br/ai-one-v8) · [Amazon](https://www.amazon.com.br/dp/B0HRT8KFTL) |
+| **9–12** | Generativos, LLMs, produção, agentes | em breve | [catálogo](https://www.pensarbem.com.br/tecnologia) |
+
+
+A capa e **Prévia** abrem o livro em [pensarbem.com.br](https://www.pensarbem.com.br/tecnologia). **Amazon** é a vitrine de lá. **abrir** entra no laboratório deste repositório.
 
 ## A escada
 
@@ -50,23 +67,13 @@ flowchart LR
   V11 --> V12[v12 Agentes]
 ```
 
-
-Não é uma coleção de tutoriais. O volume 1 dá a matemática; o 2, o Python e o dado; o 3, o modelo clássico; o 4, a rede; 5 e 6 especializam visão e sequência; 7 gera; 8 atende. Cada um herda o anterior e nunca aponta para a frente.
-
-- [`pt/v1/`](pt/v1/) — **Volume 1 · Matemática para IA.** Loja de discos no Recife. A proposta de IA tem 41 slides e um slide 27 com uma fórmula. Você aprende função, vetor, matriz, gradiente e probabilidade para ler aquele slide — e no fim constrói o próprio recomendador. Livro: [https://www.pensarbem.com.br/ai-one-v1](https://www.pensarbem.com.br/ai-one-v1).
-- [`pt/v2/`](pt/v2/) — **Volume 2 · Programação e Dados.** Cooperativa solar em Pirenópolis. R$ 47 mil de crédito foram para as pessoas erradas. Python, NumPy, pandas, Git e testes até o pipeline do rateio rodar sozinho, duas vezes, com o mesmo número. Livro: [https://www.pensarbem.com.br/ai-one-v2](https://www.pensarbem.com.br/ai-one-v2).
-- [`pt/v3/`](pt/v3/) — **Volume 3 · Machine Learning.** Fintech de microcrédito em Salvador. O modelo tem de recusar e explicar em reais, não em AUC de treino. scikit-learn, vazamento, justiça, o arquivo do modelo e o mundo que muda depois do deploy. Livro: [https://www.pensarbem.com.br/ai-one-v3](https://www.pensarbem.com.br/ai-one-v3).
-- [`pt/v4/`](pt/v4/) — **Volume 4 · Redes Neurais.** Vestibular em Guarapuava. Rede que lê a resposta manuscrita: perceptron, MLP, backprop, PyTorch, o laço de treino — e a auditoria de quem foi prejudicado pelo OCR '99,9%'. Livro: [https://www.pensarbem.com.br/ai-one-v4](https://www.pensarbem.com.br/ai-one-v4).
-- [`pt/v5/`](pt/v5/) — **Volume 5 · Visão Computacional.** Folha de café em Venda Nova do Imigrante. Convolução, CNN, detecção, segmentação, Grad-CAM. O diagnóstico tem de apontar a folha, não só a classe. Livro: [https://www.pensarbem.com.br/ai-one-v5](https://www.pensarbem.com.br/ai-one-v5).
-- [`pt/v6/`](pt/v6/) — **Volume 6 · Sequências e Memória.** Vale do Itajaí. O nível do rio e o SMS da Defesa Civil. RNN, LSTM, GRU, o gradiente que some, embeddings. Previsão que chega a tempo de evacuar. Livro: [https://www.pensarbem.com.br/ai-one-v6](https://www.pensarbem.com.br/ai-one-v6).
-- [`pt/v7/`](pt/v7/) — **Volume 7 · Autoencoders e GANs.** Malha de 1961 em Nova Friburgo. Autoencoder, VAE, GAN. Defeito sem rótulo e estampa nova sem copiar o catálogo da concorrente. Livro: [https://www.pensarbem.com.br/ai-one-v7](https://www.pensarbem.com.br/ai-one-v7).
-- [`pt/v8/`](pt/v8/) — **Volume 8 · Atenção e Transformers.** Diários oficiais em Brasília. Atenção, Transformer, um GPT pequeno treinado do zero, BERT, espaço de estados. Busca que acha o artigo, não a palavra. Livro: [https://www.pensarbem.com.br/ai-one-v8](https://www.pensarbem.com.br/ai-one-v8).
+O volume 1 dá a matemática. O 2, o Python e o dado. O 3, o modelo clássico. O 4, a rede. 5 e 6 especializam visão e sequência. 7 gera. 8 atende. Cada um herda o anterior.
 
 A edição em inglês dos volumes 1 a 5 tem nomes de arquivo próprios em [`en/v1`](en/v1/) … [`en/v5`](en/v5/).
 
-## Como acompanhar o livro
+## Rodar
 
-O e-book ensina; esta pasta deixa o programa rodando. Entre em `pt/v1`, construa a imagem e abra um terminal nela. Cada capítulo do livro tem uma pasta de exemplos — a versão do arquivo **naquele ponto da história**, não a versão final.
+O livro está em pensarbem.com.br. Aqui é o laboratório: o código da página, na ordem dos capítulos. Entre em `pt/v1`, monte a imagem e abra um terminal.
 
 ```bash
 cd pt/v1
@@ -74,7 +81,7 @@ docker build -t livro .
 docker run --rm -it -v "${PWD}:/projeto" livro bash
 ```
 
-No PowerShell o volume é `"${PWD}:/projeto"`. O projeto final, quando existe, é o sistema inteiro no estado do último capítulo — útil para ver o desenho completo depois de ter construído as peças.
+No PowerShell o volume fica `"${PWD}:/projeto"`. Quando tem `projeto-final/` (ou `projeto/`), é o sistema no último capítulo.
 
 
 ## Com quem este livro conversa

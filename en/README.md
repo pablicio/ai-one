@@ -18,20 +18,39 @@
 </p>
 
 
-Twelve volumes, one ladder. Each is a full book, with a company, a deadline and a Synapsys slide 27 the reader learns to read. This repository holds reviewed code for volumes 1 to 8. Volumes 9 to 12 land when review closes.
+Twelve volumes, one ladder. Each volume has a company, a deadline, and a Synapsys slide 27. Code for volumes 1 to 8 is here. Volumes 9 to 12 come in when review closes.
+
+## Volumes
 
 <p align="center">
-  [![Preview](https://img.shields.io/badge/Pensar_Bem-preview-009739?style=for-the-badge)](https://www.pensarbem.com.br/ai-one-v1)
-  [![Amazon](https://img.shields.io/badge/Amazon-buy-FF9900?style=for-the-badge)](https://www.amazon.com.br/dp/B0HHX87HW4)
+  <a href="v1/"><img src="https://img.shields.io/badge/v1-Math-009739?style=for-the-badge" alt="Volume 1 · Mathematics for AI"></a>
+  <a href="v2/"><img src="https://img.shields.io/badge/v2-Data-009739?style=for-the-badge" alt="Volume 2 · Programming and Data"></a>
+  <a href="v3/"><img src="https://img.shields.io/badge/v3-ML-009739?style=for-the-badge" alt="Volume 3 · Machine Learning"></a>
+  <a href="v4/"><img src="https://img.shields.io/badge/v4-Nets-009739?style=for-the-badge" alt="Volume 4 · Neural Networks"></a>
 </p>
 <p align="center">
-  [![Preview](https://img.shields.io/badge/Pensar_Bem-preview-009739?style=for-the-badge)](https://www.pensarbem.com.br/ai-one-v2)
-  [![Amazon](https://img.shields.io/badge/Amazon-buy-FF9900?style=for-the-badge)](https://www.amazon.com.br/dp/B0H85JRK3T)
+  <a href="v5/"><img src="https://img.shields.io/badge/v5-Vision-009739?style=for-the-badge" alt="Volume 5 · Computer Vision"></a>
+  <a href="../pt/v6/"><img src="https://img.shields.io/badge/v6-Seq-009739?style=for-the-badge" alt="Volume 6 · Sequences and Memory"></a>
+  <a href="../pt/v7/"><img src="https://img.shields.io/badge/v7-GANs-009739?style=for-the-badge" alt="Volume 7 · Autoencoders and GANs"></a>
+  <a href="../pt/v8/"><img src="https://img.shields.io/badge/v8-Transformers-009739?style=for-the-badge" alt="Volume 8 · Attention and Transformers"></a>
 </p>
-<p align="center">
-  [![Preview](https://img.shields.io/badge/Pensar_Bem-preview-009739?style=for-the-badge)](https://www.pensarbem.com.br/ai-one-v8)
-  [![Amazon](https://img.shields.io/badge/Amazon-buy-FF9900?style=for-the-badge)](https://www.amazon.com.br/dp/B0HRT8KFTL)
-</p>
+
+| Volume | The system | Code | Book |
+|---|---|---|---|
+| **1 · Mathematics for AI** | A vinyl shop in Recife. Functions, vectors, matrices, gradient. | [open](v1/) | [preview](https://www.pensarbem.com.br/ai-one-v1) · [Amazon](https://www.amazon.com.br/dp/B0HHX87HW4) |
+| **2 · Programming and Data** | A solar co-op in Pirenópolis. Python, pandas, the true-up pipeline. | [open](v2/) | [preview](https://www.pensarbem.com.br/ai-one-v2) · [Amazon](https://www.amazon.com.br/dp/B0H85JRK3T) |
+| **3 · Machine Learning** | A microcredit fintech in Salvador. Refuse and explain in reais. | [open](v3/) | [preview](https://www.pensarbem.com.br/ai-one-v3) · [Amazon](https://www.amazon.com.br/dp/B0HG5QHF5T) |
+| **4 · Neural Networks** | An entrance exam in Guarapuava. Perceptron, MLP, PyTorch, OCR audit. | [open](v4/) | [preview](https://www.pensarbem.com.br/ai-one-v4) · [Amazon](https://www.amazon.com.br/dp/B0HBLRTW8H) |
+| **5 · Computer Vision** | A coffee leaf in Venda Nova do Imigrante. CNN, Grad-CAM. | [open](v5/) | [preview](https://www.pensarbem.com.br/ai-one-v5) · [Amazon](https://www.amazon.com.br/dp/B0HJY2BFYZ) |
+| **6 · Sequences and Memory** | Itajaí Valley. RNN, LSTM, the Civil Defense SMS. | [open](../pt/v6/) | [preview](https://www.pensarbem.com.br/ai-one-v6) · [Amazon](https://www.amazon.com.br/dp/B0HJT93G9N) |
+| **7 · Autoencoders and GANs** | A 1961 knit in Nova Friburgo. Autoencoder, VAE, GAN. | [open](../pt/v7/) | [preview](https://www.pensarbem.com.br/ai-one-v7) · [Amazon](https://www.amazon.com.br/dp/B0HJT4NNLD) |
+| **8 · Attention and Transformers** | Official gazettes in Brasília. Attention, a small GPT, BERT. | [open](../pt/v8/) | [preview](https://www.pensarbem.com.br/ai-one-v8) · [Amazon](https://www.amazon.com.br/dp/B0HRT8KFTL) |
+| **9–12** | Generative, LLMs, production, agents | soon | [catalog](https://www.pensarbem.com.br/tecnologia) |
+
+
+Cover and **Preview** open the book at [pensarbem.com.br](https://www.pensarbem.com.br/tecnologia). **Amazon** is the store listing. **open** is the lab in this repo.
+
+Volumes 1 to 5 use English filenames in [`v1`](v1/) … [`v5`](v5/). Volumes 6 to 8 still live under `pt/`.
 
 ## The ladder
 
@@ -50,21 +69,11 @@ flowchart LR
   V11 --> V12[v12 Agentes]
 ```
 
+Volume 1 is the math. 2 is Python and data. 3 is the classical model. 4 is the net. 5 and 6 split into vision and sequence. 7 generates. 8 is attention. Each volume inherits the last one.
 
-- [`pt/v1/`](../pt/v1/) — **Volume 1 · Mathematics for AI.** A vinyl shop in Recife. The AI pitch has 41 slides and slide 27 has a formula. You learn functions, vectors, matrices, gradient and probability to read that slide — then you build your own recommender. Book: [https://www.pensarbem.com.br/ai-one-v1](https://www.pensarbem.com.br/ai-one-v1).
-- [`pt/v2/`](../pt/v2/) — **Volume 2 · Programming and Data.** A solar co-op in Pirenópolis. R$47k of credit went to the wrong people. Python, NumPy, pandas, Git and tests until the true-up pipeline runs twice with the same number. Book: [https://www.pensarbem.com.br/ai-one-v2](https://www.pensarbem.com.br/ai-one-v2).
-- [`pt/v3/`](../pt/v3/) — **Volume 3 · Machine Learning.** A microcredit fintech in Salvador. The model must refuse and explain in reais, not in training AUC. scikit-learn, leakage, fairness, the model file and the world that changes after deploy. Book: [https://www.pensarbem.com.br/ai-one-v3](https://www.pensarbem.com.br/ai-one-v3).
-- [`pt/v4/`](../pt/v4/) — **Volume 4 · Neural Networks.** An entrance exam in Guarapuava. A net that reads the handwritten answer: perceptron, MLP, backprop, PyTorch, the training loop — and the audit of who the '99.9%' OCR hurt. Book: [https://www.pensarbem.com.br/ai-one-v4](https://www.pensarbem.com.br/ai-one-v4).
-- [`pt/v5/`](../pt/v5/) — **Volume 5 · Computer Vision.** A coffee leaf in Venda Nova do Imigrante. Convolution, CNN, detection, segmentation, Grad-CAM. The diagnosis has to point at the leaf, not only name the class. Book: [https://www.pensarbem.com.br/ai-one-v5](https://www.pensarbem.com.br/ai-one-v5).
-- [`pt/v6/`](../pt/v6/) — **Volume 6 · Sequences and Memory.** Itajaí Valley. River level and the Civil Defense SMS. RNN, LSTM, GRU, vanishing gradients, embeddings. A forecast that arrives in time to evacuate. Book: [https://www.pensarbem.com.br/ai-one-v6](https://www.pensarbem.com.br/ai-one-v6).
-- [`pt/v7/`](../pt/v7/) — **Volume 7 · Autoencoders and GANs.** A 1961 knit in Nova Friburgo. Autoencoder, VAE, GAN. Unlabelled defects and a new print that does not copy a competitor's catalog. Book: [https://www.pensarbem.com.br/ai-one-v7](https://www.pensarbem.com.br/ai-one-v7).
-- [`pt/v8/`](../pt/v8/) — **Volume 8 · Attention and Transformers.** Official gazettes in Brasília. Attention, Transformer, a small GPT trained from scratch, BERT, state space. Search that finds the article, not the word. Book: [https://www.pensarbem.com.br/ai-one-v8](https://www.pensarbem.com.br/ai-one-v8).
+## Run this
 
-English-named sources for volumes 1 to 5 live in [`v1`](v1/) … [`v5`](v5/).
-
-## How to follow the book
-
-The e-book teaches; this folder lets the program run. Open `../pt/v1`, build the image and start a shell. Each chapter has an examples folder — the file **as it stood at that point in the story**, not the finished system.
+The book is at pensarbem.com.br. This folder is the lab: code from each page, in chapter order. Open `../pt/v1`, build the image, start a shell.
 
 ```bash
 cd ../pt/v1
@@ -72,7 +81,7 @@ docker build -t book .
 docker run --rm -it -v "${PWD}:/projeto" book bash
 ```
 
-In PowerShell the volume is `"${PWD}:/projeto"`. The final project, when present, is the whole system at the last chapter — useful once you have built the pieces.
+In PowerShell the volume is `"${PWD}:/projeto"`. If `projeto-final/` (or `projeto/`) is there, that is the system at the last chapter.
 
 
 ## How this book connects
